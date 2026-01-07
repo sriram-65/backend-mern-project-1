@@ -6,7 +6,7 @@ export async function GetNotes(req , res){
         let notes = await NoteModel.find()
         res.status(200).json({"Success":true , "notes":notes})
     }catch(e){
-        res.status(500).json({"Success":false , 'msg':"Internal Server Error"})
+        res.status(500).json({"Success":false , 'msg':"Internal Server Error" , "err":e})
     }
 }
 
